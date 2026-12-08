@@ -3,6 +3,7 @@
 import json, os, sys, shutil, datetime, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from escenas import escenario
+from construye import seccion_construye
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 DOMINIO = "https://rekenense.github.io"   # <- cambiar por el dominio definitivo (p. ej. https://digitalcrm.es)
@@ -32,7 +33,7 @@ IC = {
  "centro": '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 90 50 50 90 10 50z" fill="none" stroke="#fff" stroke-width="4"/><path d="M50 26 74 50 50 74 26 50z" fill="#F07F1B"/><circle cx="50" cy="50" r="7" fill="#fff"/></svg>',
 }
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.8 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#1B3A8C"/><path d="M16 5l11 11-11 11L5 16z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="16" cy="16" r="3.6" fill="#F07F1B"/></svg>'
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#1B3A8C"/><path d="M16 5l11 11-11 11L5 16z" fill="none" stroke="#fff" stroke-width="2.4"/><circle class="logo-ojo" cx="16" cy="16" r="3.6" fill="#F07F1B"/></svg>'
 
 SERVICIOS = [
  ("/diseno-paginas-web/", "Diseño de páginas web", "Webs rápidas, a medida y preparadas para Google.", "web"),
@@ -128,9 +129,10 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className+=" js"</script>
+<script>document.documentElement.className+=" js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" mov")</script>
 <link rel="stylesheet" href="/estilos.css?v={VERSION}">
 <script src="/dinamico.js?v={VERSION}" defer></script>
+<script src="/interactivo.js?v={VERSION}" defer></script>
 <script type="application/ld+json">
 {ld}
 </script>
@@ -208,7 +210,7 @@ def mural():
 
 servicios_inicio = "".join(f'''<article class="servicio"><div class="icono">{IC[i]}</div><div>
 <h3><a href="{u}" style="color:inherit;text-decoration:none">{t}</a></h3><p>{txt}</p><ul>{"".join(f"<li>{x}</li>" for x in lst)}</ul>
-<a class="enlace" href="{u}">Ver {t.lower()}</a></div></article>''' for u, t, i, txt, lst in [
+<a class="enlace" href="{u}">Más sobre {t[0].lower() + t[1:]}</a></div></article>''' for u, t, i, txt, lst in [
  ("/diseno-paginas-web/", "Diseño de páginas web", "web", "Una web propia, rápida y clara que funciona perfecta en el móvil y está preparada desde el primer día para aparecer en Google cuando alguien busca lo que ofreces.",
   ["Diseño a medida, sin plantillas repetidas", "Adaptada a móvil y muy rápida", "SEO técnico incluido", "Botones directos a WhatsApp y llamada"]),
  ("/carta-digital-qr-restaurantes/", "Cartas digitales con QR", "qr", "Tus clientes escanean el código de la mesa y ven la carta en su móvil, con fotos, precios y alérgenos. Cambias un precio y se actualiza al momento, sin reimprimir nada.",
@@ -236,6 +238,7 @@ cuerpo_inicio = f'''
 <div class="servicios-principales">{servicios_inicio}</div>
 </div></section>
 
+{seccion_construye()}
 <section class="extras" aria-labelledby="t-extras"><div class="envoltura">
 <div class="intro-seccion"><h2 id="t-extras">Y todo lo que lo rodea</h2></div>
 <div class="lista-extras">
@@ -595,6 +598,7 @@ RewriteRule ^(.*/)?index\\.html$ /$1 [L,R=301]
 AddType font/woff2 .woff2
 ''')
 with open(f"{SALIDA}/estilos.css", "w", encoding="utf-8") as f:
-    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read())
+    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read())
 shutil.copy(os.path.join(AQUI, "dinamico.js"), f"{SALIDA}/dinamico.js")
+shutil.copy(os.path.join(AQUI, "interactivo.js"), f"{SALIDA}/interactivo.js")
 print("Generado en", SALIDA)
