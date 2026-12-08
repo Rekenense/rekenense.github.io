@@ -145,7 +145,12 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <script>document.documentElement.className+=" js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" mov")</script>
 <link rel="stylesheet" href="/estilos.css?v={VERSION}">
 <script src="/dinamico.js?v={VERSION}" defer></script>
-<script src="/interactivo.js?v={VERSION}" defer></script>{SCRIPTS_GA}
+<script src="/interactivo.js?v={VERSION}" defer></script>
+<script src="/vendor/lenis.min.js?v=1.3.30" defer></script>
+<script src="/vendor/gsap.min.js?v=3.15.1" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+<script src="/vendor/SplitText.min.js?v=3.15.1" defer></script>
+<script src="/gsap-animaciones.js?v={VERSION}" defer></script>{SCRIPTS_GA}
 <script type="application/ld+json">
 {ld}
 </script>
@@ -586,8 +591,9 @@ RewriteRule ^(.*/)?index\\.html$ /$1 [L,R=301]
 AddType font/woff2 .woff2
 ''')
 with open(f"{SALIDA}/estilos.css", "w", encoding="utf-8") as f:
-    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "consentimiento.css"), encoding="utf-8").read())
+    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "consentimiento.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "lenis.css"), encoding="utf-8").read())
 shutil.copy(os.path.join(AQUI, "dinamico.js"), f"{SALIDA}/dinamico.js")
 shutil.copy(os.path.join(AQUI, "interactivo.js"), f"{SALIDA}/interactivo.js")
 shutil.copy(os.path.join(AQUI, "consentimiento.js"), f"{SALIDA}/consentimiento.js")
+shutil.copy(os.path.join(AQUI, "gsap-animaciones.js"), f"{SALIDA}/gsap-animaciones.js")
 print("Generado en", SALIDA)

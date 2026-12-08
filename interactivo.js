@@ -120,7 +120,7 @@
   });
 
   /* Inclinación 3D en tarjetas */
-  Array.prototype.forEach.call(d.querySelectorAll(".servicio .icono,.tarjeta-contacto,.extra"), function (el) {
+  Array.prototype.forEach.call(d.querySelectorAll(".servicio .icono,.extra"), function (el) {
     var grados = el.classList.contains("icono") ? 18 : 5;
     el.style.transition = "transform .35s cubic-bezier(.2,.8,.2,1)";
     el.addEventListener("mousemove", function (e) {
