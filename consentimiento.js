@@ -53,7 +53,7 @@
   caja.innerHTML =
     '<div class="ac-capa1">' +
       '<p class="ac-titulo" id="ac-titulo">Cookies</p>' +
-      '<p id="ac-texto">Uso cookies de Google Analytics para contar las visitas y mejorar la web, solo si las aceptas. Si las rechazas, la web funciona igual. <a href="/cookies/">Más información</a></p>' +
+      '<p id="ac-texto">' + (window.DCRM_EDITOR || 'Esta web') + ' usa cookies de terceros (Google Analytics) para contar las visitas y mejorar la web, solo si las aceptas. Si las rechazas, la web funciona igual. <a href="/cookies/">Más información</a></p>' +
       '<div class="ac-botones">' +
         '<button type="button" class="ac-boton" data-accion="rechazar">Rechazar</button>' +
         '<button type="button" class="ac-boton" data-accion="aceptar">Aceptar</button>' +

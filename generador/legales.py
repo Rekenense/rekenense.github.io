@@ -41,7 +41,7 @@ def aviso_legal(T, tel_visible, dominio):
 <p>Este aviso legal se rige por la legislación española. Si quien contrata es un consumidor, serán competentes los juzgados de su domicilio.</p>'''
 
 
-def privacidad(T, tel_visible, ga_id):
+def privacidad(T, tel_visible, ga_id, alojamiento):
     analitica = ""
     if ga_id:
         analitica = '''
@@ -52,7 +52,8 @@ def privacidad(T, tel_visible, ga_id):
 <li><strong>Base legal:</strong> tu consentimiento (art. 6.1.a RGPD y art. 22.2 LSSI). Puedes retirarlo cuando quieras en «Configurar cookies», al pie de cada página, sin que afecte a la licitud del tratamiento anterior.</li>
 <li><strong>Quién interviene:</strong> Google Ireland Limited, como encargado del tratamiento.</li>
 <li><strong>Transferencias internacionales:</strong> Google puede tratar datos en Estados Unidos. Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework), reconocido por la Comisión Europea mediante decisión de adecuación de 10 de julio de 2023.</li>
-<li><strong>Conservación:</strong> 14 meses en Google Analytics.</li>
+<li><strong>Conservación:</strong> 14 meses para los datos a nivel de usuario y de evento (plazo configurado en Google Analytics). Los informes agregados de visitas no contienen datos personales.</li>
+<li><strong>Configuración:</strong> el uso compartido de datos con Google, Google Signals y la ubicación detallada están desactivados.</li>
 </ul>'''
     return f'''
 <p>Esta política explica qué datos personales se tratan en esta web, para qué y qué derechos tienes, conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
@@ -74,11 +75,23 @@ def privacidad(T, tel_visible, ga_id):
 <li><strong>Para qué:</strong> responder a tu consulta y, si lo pides, prepararte un presupuesto.</li>
 <li><strong>Base legal:</strong> la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD).</li>
 <li><strong>Conservación:</strong> mientras dure la conversación y, si no llega a contratarse nada, como máximo un año. Si contratas un servicio, durante la relación y los plazos que exija la ley.</li>
-<li><strong>Destinatarios:</strong> no se ceden a terceros salvo obligación legal. WhatsApp (Meta) trata los datos de su servicio conforme a su propia política de privacidad.</li>
+<li><strong>Destinatarios:</strong> no se ceden a terceros salvo obligación legal. WhatsApp (Meta Platforms Ireland Ltd.) trata los datos de su servicio conforme a su propia política de privacidad y puede transferirlos a Estados Unidos, al amparo del Marco de Privacidad de Datos UE-EE. UU.</li>
 </ul>
 {analitica}
 <h3>{"3" if ga_id else "2"}. Datos técnicos del alojamiento</h3>
-<p>El proveedor de alojamiento de la web puede registrar automáticamente datos técnicos de cada visita (como la dirección IP o el navegador) por motivos de seguridad y funcionamiento, sobre la base del interés legítimo en mantener el servicio seguro (art. 6.1.f RGPD).</p>
+<ul>
+<li><strong>Qué datos:</strong> datos técnicos de cada visita, como la dirección IP, el navegador y la página solicitada, que el servidor registra automáticamente.</li>
+<li><strong>Para qué:</strong> servir la web y mantenerla segura.</li>
+<li><strong>Base legal:</strong> el interés legítimo en que el servicio funcione de forma segura (art. 6.1.f RGPD).</li>
+<li><strong>Quién interviene:</strong> {alojamiento}, como encargado del tratamiento.{" Puede tratar los datos en Estados Unidos al amparo del Marco de Privacidad de Datos UE-EE. UU." if "GitHub" in alojamiento else ""}</li>
+<li><strong>Conservación:</strong> el tiempo que fije el proveedor para sus registros de seguridad, generalmente breve.</li>
+</ul>
+
+<h2>Otras cuestiones</h2>
+<ul>
+<li><strong>¿Es obligatorio darme tus datos?</strong> No. Solo los tratas si decides escribir por WhatsApp o aceptar las cookies de estadísticas. Sin ellos no puedo responderte, pero la web funciona igual.</li>
+<li><strong>Decisiones automatizadas:</strong> no se toman decisiones automatizadas ni se elaboran perfiles con tus datos.</li>
+</ul>
 
 <h2>Tus derechos</h2>
 <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {_dato(T.get("email"), "correo electrónico")} o por WhatsApp al {tel_visible}, indicando qué derecho quieres ejercer. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
@@ -108,10 +121,16 @@ def cookies(ga_id, dominio_host):
 <tr><th scope="row">_ga</th><td>Google (Google Analytics)</td><td>Distinguir visitantes de forma estadística.</td><td>2 años</td><td>Sí</td></tr>
 <tr><th scope="row">_ga_{html.escape(sufijo)}</th><td>Google (Google Analytics)</td><td>Mantener el estado de la sesión de estadísticas.</td><td>2 años</td><td>Sí</td></tr>
 </tbody></table></div>
-<p>Las cookies de Google Analytics <strong>solo se instalan si pulsas «Aceptar»</strong> o las activas en «Configurar». Si pulsas «Rechazar» o cierras el aviso sin elegir, no se instalan y la web funciona exactamente igual.</p>
+<p>Las cookies de Google Analytics <strong>solo se instalan si pulsas «Aceptar»</strong> o las activas en «Configurar». Mientras no elijas, o si pulsas «Rechazar», no se instalan y la web funciona exactamente igual.</p>
 
 <h2>Cómo cambiar o retirar tu consentimiento</h2>
-<p>En cualquier momento puedes pulsar «Configurar cookies» al pie de cualquier página y cambiar tu elección. Si las retiras, se borran las cookies de Google Analytics de este sitio. También puedes borrar las cookies desde los ajustes de tu navegador.</p>
+<p>En cualquier momento puedes pulsar «Configurar cookies» al pie de cualquier página y cambiar tu elección. Si las retiras, se borran las cookies de Google Analytics de este sitio. También puedes borrarlas o bloquearlas desde tu navegador:</p>
+<ul>
+<li><a href="https://support.google.com/chrome/answer/95647?hl=es" rel="noopener">Google Chrome</a></li>
+<li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies" rel="noopener">Mozilla Firefox</a></li>
+<li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" rel="noopener">Safari</a></li>
+<li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" rel="noopener">Microsoft Edge</a></li>
+</ul>
 
 <h2>Transferencias internacionales</h2>
 <p>Google puede tratar los datos de Analytics en Estados Unidos, al amparo del Marco de Privacidad de Datos UE-EE. UU. Tienes más detalles en la <a href="/privacidad/">política de privacidad</a> y en la información de Google sobre cómo usa los datos de los sitios que usan sus servicios (policies.google.com/technologies/partner-sites).</p>'''

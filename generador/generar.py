@@ -11,6 +11,8 @@ DOMINIO = "https://rekenense.github.io"   # <- cambiar por el dominio definitivo
 VISTA_PREVIA = True
 # Google Analytics 4: pega aquí tu ID de medición (G-XXXXXXXXXX). Vacío = sin Analytics, sin cookies y sin aviso.
 GA_ID = ""
+# Proveedor de alojamiento (aparece en la política de privacidad). Al pasar a Dondominio: "Soluciones Corporativas IP, S.L. (Dondominio)"
+ALOJAMIENTO = "GitHub, Inc. (GitHub Pages)"
 # Datos del titular que exige la LSSI (art. 10) y el RGPD. Lo que quede vacío se marca como pendiente en las páginas legales.
 TITULAR = {
     "nombre": "",      # nombre y apellidos
@@ -103,7 +105,7 @@ def migas_html(items):
             lis.append(f'<li><a href="{u}">{n}</a></li>')
     return f'<nav class="migas" aria-label="Migas de pan"><ol>{"".join(lis)}</ol></nav>'
 
-SCRIPTS_GA = (f'\n<script>window.DCRM_GA="{GA_ID}"</script>\n<script src="/consentimiento.js?v={VERSION}" defer></script>') if GA_ID else ""
+SCRIPTS_GA = (f'\n<script>window.DCRM_GA="{GA_ID}";window.DCRM_EDITOR={json.dumps(MARCA + (" (" + TITULAR["nombre"] + ")" if TITULAR["nombre"] else ""))}</script>\n<script src="/consentimiento.js?v={VERSION}" defer></script>') if GA_ID else ""
 ENLACE_COOKIES = ' · <button type="button" class="boton-enlace" data-configurar-cookies>Configurar cookies</button>' if GA_ID else ""
 
 def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio.png", og_titulo=None, indexar=True, mensaje_wa="Hola Jorge, quiero un presupuesto"):
@@ -533,7 +535,7 @@ def legal(ruta, h1, contenido, desc):
 
 legal("/aviso-legal/", "Aviso legal", legales.aviso_legal(TITULAR, TEL_VISIBLE, DOMINIO),
  "Aviso legal del sitio web: datos del titular, condiciones de uso y propiedad intelectual.")
-legal("/privacidad/", "Política de privacidad", legales.privacidad(TITULAR, TEL_VISIBLE, GA_ID),
+legal("/privacidad/", "Política de privacidad", legales.privacidad(TITULAR, TEL_VISIBLE, GA_ID, ALOJAMIENTO),
  "Política de privacidad: qué datos se tratan, para qué, durante cuánto tiempo y cómo ejercer tus derechos.")
 legal("/cookies/", "Política de cookies", legales.cookies(GA_ID, DOMINIO),
  "Política de cookies: qué cookies usa la web y cómo aceptarlas, rechazarlas o retirar el consentimiento.")
