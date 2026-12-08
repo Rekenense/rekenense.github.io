@@ -26,21 +26,7 @@
     bandaPista = banda.firstChild;
   }
 
-  /* Azulejos flotantes en la portada */
-  var fichas = [];
-  if (portada) {
-    var capa = crear("fichas"); capa.setAttribute("aria-hidden", "true");
-    var colores = ["#F07F1B", "#2E7D5B", "#1B3A8C", "#F07F1B", "#2E7D5B", "#1B3A8C"];
-    var pos = [[4, 14, 54, .6], [44, 8, 38, 1.2], [90, 12, 64, .8], [52, 82, 46, 1.5], [8, 78, 34, 1.8], [94, 72, 42, 1]];
-    pos.forEach(function (p, i) {
-      var f = crear("ficha", '<span><svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="8" fill="#fff"/><path d="M30 10 50 30 30 50 10 30z" fill="none" stroke="#1B3A8C" stroke-width="3"/><circle cx="30" cy="30" r="7" fill="' + colores[i] + '"/></svg></span>');
-      f.style.left = p[0] + "%"; f.style.top = p[1] + "%";
-      f.style.setProperty("--t", p[2] + "px"); f.firstChild.style.setProperty("--d", (6 + i) + "s");
-      f._prof = p[3]; f._x = 0; f._y = 0;
-      capa.appendChild(f); fichas.push(f);
-    });
-    portada.insertBefore(capa, portada.firstChild);
-  }
+  var fichas = [];  /* sin formas flotantes decorativas */
 
   /* Sección que se construye */
   var cons = d.querySelector(".construye");
@@ -98,9 +84,11 @@
   d.addEventListener("mouseleave", function () { H.classList.remove("con-cursor"); hayRaton = false; });
 
   /* Imagen que sigue al ratón al pasar por cada servicio */
-  Array.prototype.forEach.call(d.querySelectorAll(".servicio"), function (s) {
+  Array.prototype.forEach.call(d.querySelectorAll(".servicio,.fila-servicio"), function (s) {
     s.addEventListener("mouseenter", function () {
-      var ic = s.querySelector(".icono svg"), h3 = s.querySelector("h3");
+      var tpl = s.getAttribute("data-icono") && d.getElementById("icono-" + s.getAttribute("data-icono"));
+      var ic = tpl ? tpl.content.querySelector("svg") : s.querySelector(".icono svg");
+      var h3 = s.querySelector("h3,.fs-nombre");
       vista.firstChild.innerHTML = ic ? ic.outerHTML : "";
       vista.lastChild.textContent = h3 ? h3.textContent : "";
       vista.classList.add("visible");
@@ -132,6 +120,9 @@
   });
 
   var ojo = d.querySelector(".marca .logo-ojo"), logo = d.querySelector(".marca svg");
+  var hp = d.querySelector(".hp"), lineas = hp ? Array.prototype.slice.call(hp.querySelectorAll(".hp-l")) : [];
+  lineas.forEach(function (l) { l._x = 0; l._p = +l.getAttribute("data-prof") || 0; });
+  var azul = hp ? hp.querySelector(".hp-azulejo") : null, azx = 0, azy = 0;
   var escenario = d.querySelector(".portada .escenario");
 
   (function bucle() {
@@ -159,14 +150,22 @@
       var pr = portada.getBoundingClientRect();
       if (pr.bottom > 0) {
         var nx = (mx / innerWidth) - .5, ny = (my / innerHeight) - .5;
-        portada.style.setProperty("--mx", (mx - pr.left) + "px");
-        portada.style.setProperty("--my", (my - pr.top) + "px");
+
         fichas.forEach(function (f) {
           f._x = lerp(f._x, -nx * 70 * f._prof, .08); f._y = lerp(f._y, -ny * 70 * f._prof + scrollY * .25 * f._prof, .08);
           f.style.transform = "translate3d(" + f._x.toFixed(1) + "px," + f._y.toFixed(1) + "px,0)";
         });
         if (escenario && hayRaton) escenario.style.transform = "rotateY(" + (nx * 10).toFixed(2) + "deg) rotateX(" + (-ny * 8).toFixed(2) + "deg)";
       }
+    }
+    /* portada nueva: cada línea del titular se desplaza a su profundidad y el azulejo gira hacia el ratón */
+    if (hp && hayRaton && hp.getBoundingClientRect().bottom > 0) {
+      var kx = (mx / innerWidth) - .5, ky = (my / innerHeight) - .5;
+      lineas.forEach(function (l) {
+        l._x = lerp(l._x, kx * 46 * l._p, .07);
+        l.style.translate = l._x.toFixed(1) + "px 0";
+      });
+      if (azul) { azx = lerp(azx, kx * 40, .05); azy = lerp(azy, ky * 40, .05); azul.style.translate = azx.toFixed(1) + "px " + azy.toFixed(1) + "px"; }
     }
     requestAnimationFrame(bucle);
   })();

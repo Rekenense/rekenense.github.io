@@ -29,7 +29,7 @@ SALIDA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz de
 HOY = datetime.date.today().isoformat()
 VERSION = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
-def wa(texto="Hola Jorge, quiero un presupuesto"):
+def wa(texto="Hola, tengo un negocio de… y quería preguntaros por…"):
     from urllib.parse import quote
     return f"{WA}?text={quote(texto)}"
 
@@ -50,7 +50,7 @@ LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"
 SERVICIOS = [
  ("/diseno-paginas-web/", "Diseño de páginas web", "Webs rápidas, a medida y preparadas para Google.", "web"),
  ("/carta-digital-qr-restaurantes/", "Cartas digitales con QR", "La carta de tu restaurante en el móvil del cliente.", "qr"),
- ("/programa-gestion-negocio/", "Programas de gestión", "Clientes, citas, pedidos y facturas en un solo sitio.", "gestion"),
+ ("/programa-gestion-negocio/", "Programas de gestión", "Clientes, citas, pedidos y presupuestos en un solo sitio.", "gestion"),
 ]
 
 NEGOCIO_ID = f"{DOMINIO}/#negocio"
@@ -66,8 +66,7 @@ NEGOCIO = {
   "priceRange": "€€",
   "address": {"@type": "PostalAddress", "addressLocality": "Castellón de la Plana", "addressRegion": "Castellón", "addressCountry": "ES"},
   "areaServed": [{"@type": "Country", "name": "España"}, {"@type": "City", "name": "Castellón de la Plana"}],
-  "founder": {"@type": "Person", "name": "Jorge", "jobTitle": "Desarrollador web"},
-  "knowsLanguage": ["es", "ca"],
+   "knowsLanguage": ["es", "ca"],
   "contactPoint": {"@type": "ContactPoint", "telephone": TEL_INT, "contactType": "customer service", "areaServed": "ES", "availableLanguage": ["es", "ca"]},
 }
 
@@ -84,9 +83,9 @@ def faq_html(faqs, titulo="Preguntas frecuentes"):
     return f'''<section id="preguntas" class="faq" aria-labelledby="t-faq"><div class="envoltura">
 <div class="intro-seccion"><h2 id="t-faq">{titulo}</h2></div>{d}</div></section>'''
 
-def contacto_html(titulo="Cuéntame qué necesitas", texto="Escríbeme por WhatsApp con una idea de tu negocio y lo que buscas. Te respondo con un presupuesto cerrado y sin compromiso.", mensaje="Hola Jorge, quiero un presupuesto"):
+def contacto_html(titulo="Cuéntanos qué necesitas", texto="Escríbenos por WhatsApp con una idea de tu negocio y lo que buscas. Te respondemos con un presupuesto cerrado y sin compromiso.", mensaje="Hola, quiero un presupuesto"):
     return f'''<section id="contacto" class="contacto" aria-labelledby="t-contacto"><div class="envoltura"><div class="tarjeta-contacto">
-<div><h2 id="t-contacto">{titulo}</h2><p>{texto}</p><p class="nota">Trabajo en remoto con negocios de toda España, y en persona en la provincia de Castellón.</p></div>
+<div><h2 id="t-contacto">{titulo}</h2><p>{texto}</p><p class="nota">Trabajamos en remoto con negocios de toda España, y en persona en la provincia de Castellón.</p></div>
 <div class="vias"><a class="boton boton-principal" href="{wa(mensaje)}" rel="noopener">{WA_SVG} WhatsApp: {TEL_VISIBLE}</a></div>
 </div></div></section>'''
 
@@ -106,9 +105,9 @@ def migas_html(items):
     return f'<nav class="migas" aria-label="Migas de pan"><ol>{"".join(lis)}</ol></nav>'
 
 SCRIPTS_GA = (f'\n<script>window.DCRM_GA="{GA_ID}";window.DCRM_EDITOR={json.dumps(MARCA + (" (" + TITULAR["nombre"] + ")" if TITULAR["nombre"] else ""))}</script>\n<script src="/consentimiento.js?v={VERSION}" defer></script>') if GA_ID else ""
-ENLACE_COOKIES = ' · <button type="button" class="boton-enlace" data-configurar-cookies>Configurar cookies</button>' if GA_ID else ""
+ENLACE_COOKIES = ' <button type="button" class="boton-enlace" data-configurar-cookies>Configurar cookies</button>' if GA_ID else ""
 
-def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio.png", og_titulo=None, indexar=True, mensaje_wa="Hola Jorge, quiero un presupuesto"):
+def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio.png", og_titulo=None, indexar=True, mensaje_wa="Hola, quiero un presupuesto"):
     url = DOMINIO + ruta
     grafo = [NEGOCIO, {"@type": "WebSite", "@id": f"{DOMINIO}/#web", "url": f"{DOMINIO}/", "name": MARCA, "inLanguage": "es-ES", "publisher": {"@id": NEGOCIO_ID}},
              {"@type": "WebPage", "@id": url, "url": url, "name": titulo, "description": descripcion, "inLanguage": "es-ES",
@@ -142,8 +141,8 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <meta name="twitter:image" content="{DOMINIO}/img/{og_img}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className+=" js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" mov")</script>
 <link rel="stylesheet" href="/estilos.css?v={VERSION}">
 <script src="/dinamico.js?v={VERSION}" defer></script>
@@ -161,9 +160,9 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera"><div class="envoltura">
 <a class="marca" href="/" aria-label="{MARCA}, inicio">{LOGO}{MARCA}</a>
-<nav aria-label="Principal"><ul class="menu">{nav}<li><a href="/#como-trabajo">Cómo trabajo</a></li></ul></nav>
-<a class="boton boton-principal boton-cabecera" href="#contacto">Pedir presupuesto</a>
-<details class="menu-movil"><summary>Menú</summary><ul>{nav}<li><a href="/#como-trabajo">Cómo trabajo</a></li><li><a href="#contacto">Pedir presupuesto</a></li></ul></details>
+<nav aria-label="Principal"><ul class="menu">{nav}<li><a href="/#como-se-hace">Cómo trabajo</a></li></ul></nav>
+<a class="boton boton-principal boton-cabecera" href="{wa()}" rel="noopener">Escríbenos</a>
+<details class="menu-movil"><summary>Menú</summary><ul>{nav}<li><a href="/#como-se-hace">Cómo trabajo</a></li><li><a href="{wa()}" rel="noopener">Escríbenos por WhatsApp</a></li></ul></details>
 </div></header>
 <main id="contenido">
 {cuerpo}
@@ -173,7 +172,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <p>Páginas web, cartas digitales con QR y programas de gestión a medida para negocios de toda España. Desarrollador web con base en Castellón de la Plana.</p></div>
 <nav aria-label="Servicios"><h2>Servicios</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t, _, _ in SERVICIOS)}</ul></nav>
 <nav aria-label="Contacto"><h2>Contacto</h2><ul><li><a href="{wa()}" rel="noopener">WhatsApp</a></li><li>{TEL_VISIBLE}</li></ul></nav>
-<p class="legal">© {datetime.date.today().year} {MARCA} · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a>{ENLACE_COOKIES}</p>
+<p class="legal"><span>© {datetime.date.today().year} {MARCA}</span> <a href="/aviso-legal/">Aviso legal</a> <a href="/privacidad/">Privacidad</a> <a href="/cookies/">Cookies</a>{ENLACE_COOKIES}</p>
 </div></footer>
 <a class="flotante" href="{wa(mensaje_wa)}" rel="noopener" aria-label="Escribir por WhatsApp" style="color:#fff">{WA_SVG}</a>
 </body>
@@ -196,7 +195,7 @@ def portada_servicio(migas, h1, entradilla, icono, mensaje, garantias):
     g = "".join(f"<li>{x}</li>" for x in garantias)
     return f'''<section class="portada portada-servicio" aria-labelledby="titulo"><div class="envoltura">
 <div>{migas_html(migas)}<h1 id="titulo">{h1}</h1><p class="entradilla">{entradilla}</p>
-<div class="acciones"><a class="boton boton-principal" href="{wa(mensaje)}" rel="noopener">{WA_SVG} Pedir presupuesto por WhatsApp</a></div>
+<div class="acciones"><a class="boton boton-principal" href="{wa(mensaje)}" rel="noopener">{WA_SVG} Escríbenos por WhatsApp</a></div>
 <ul class="garantias">{g}</ul></div>
 {escenario([icono], ETIQUETAS[icono])}
 </div></section>'''
@@ -209,12 +208,11 @@ def servicio_schema(nombre, tipo, desc, url):
 # INICIO
 # =====================================================================
 FAQ_INICIO = [
- ("¿Cuánto cuesta una página web?", "Depende de las secciones y funciones que necesites. Te doy un presupuesto cerrado antes de empezar, sin sorpresas ni cuotas escondidas."),
- ("¿Trabajas con negocios de fuera de Castellón?", "Sí. Trabajo en remoto con negocios de toda España: hablamos por WhatsApp y todo el proyecto se gestiona a distancia. En la provincia de Castellón también puedo reunirme en persona."),
- ("¿Cuánto se tarda en tener la web lista?", "Una web sencilla suele estar publicada en una o dos semanas desde que tengo textos y fotos. Un programa de gestión depende de su tamaño y lo planificamos por fases."),
- ("¿Puedo cambiar los platos y precios de la carta QR yo mismo?", "Sí. Los cambios se ven al momento y el código QR impreso en las mesas sigue siendo el mismo, así que no hay que volver a imprimir nada."),
- ("¿El dominio y la web son míos?", "Sí. El dominio se registra a tu nombre y la web es tuya. No hay permanencia: si un día quieres llevártela, te entrego todo."),
- ("¿La web recoge datos de mis clientes?", "Solo si tú lo necesitas. Mis webs pueden funcionar sin formularios ni cookies de seguimiento: el cliente te contacta directamente por WhatsApp o teléfono, lo que simplifica mucho la parte legal."),
+ ("¿Cuánto me va a costar?", "Depende de lo que necesites. Antes de empezar te pasamos un precio cerrado por escrito y no se mueve."),
+ ("¿Tendré que pagar algo cada mes?", "Solo el dominio y el alojamiento, que te decimos al céntimo antes de empezar. El mantenimiento es opcional."),
+ ("¿Qué tengo que aportar yo?", "Tu logo si lo tienes, unas fotos y diez minutos para contarnos qué haces. Los textos los escribimos contigo."),
+ ("¿Y si no me gusta?", "La ves terminada antes de publicarla y la ajustamos hasta que te convenza."),
+ ("¿La web es mía?", "Sí. El dominio va a tu nombre, no hay permanencia y si un día te vas te lo llevas todo."),
 ]
 
 def mural():
@@ -236,72 +234,82 @@ servicios_inicio = "".join(f'''<article class="servicio"><div class="icono">{IC[
  ("/carta-digital-qr-restaurantes/", "Cartas digitales con QR", "qr", "Tus clientes escanean el código de la mesa y ven la carta en su móvil, con fotos, precios y alérgenos. Cambias un precio y se actualiza al momento, sin reimprimir nada.",
   ["Carta en varios idiomas", "Alérgenos en cada plato", "Menú del día editable", "QR listos para imprimir"]),
  ("/programa-gestion-negocio/", "Programas de gestión", "gestion", "Un programa hecho a la medida de cómo trabajas, en vez de adaptarte tú a uno genérico. Todo en un solo sitio, desde el ordenador, la tablet o el móvil.",
-  ["Clientes e historial", "Agenda de citas y reservas", "Pedidos, stock y proveedores", "Presupuestos y facturas"]),
+  ["Clientes e historial", "Agenda de citas y reservas", "Pedidos, stock y proveedores", "Presupuestos"]),
 ])
 
-cuerpo_inicio = f'''
-<section class="portada" aria-labelledby="titulo"><div class="envoltura">
-<div>
-<p class="lugar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Desde Castellón para toda España</p>
-<h1 id="titulo">Páginas web, cartas digitales y programas de gestión para tu negocio</h1>
-<p class="entradilla">Hago webs que aparecen en Google, cartas con código QR para restaurantes y programas a medida para llevar clientes, citas, pedidos y facturas. Hablas siempre conmigo, de principio a fin.</p>
-<div class="acciones"><a class="boton boton-principal" href="{wa()}" rel="noopener">{WA_SVG} Escríbeme por WhatsApp</a>
-<a class="boton boton-secundario" href="#servicios">Ver servicios</a></div>
-<ul class="garantias"><li>Presupuesto cerrado</li><li>Sin permanencia</li><li>Dominio a tu nombre</li></ul>
-</div>
-{escenario(["web","qr","gestion"], "Demostración animada: una página web que se construye y aparece en Google, una carta digital que se abre al escanear el QR y un programa de gestión con citas y ventas")}
-</div></section>
+ROMBO_GRANDE = '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 6 194 100 100 194 6 100z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M100 40 160 100 100 160 40 100z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M100 6v188M6 100h188" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="100" cy="100" r="7" fill="#FF7A1A"/></svg>'
+ROMBO_MINI = '<svg class="rombo-mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>'
 
-<section id="servicios" aria-labelledby="t-servicios"><div class="envoltura">
-<div class="intro-seccion"><h2 id="t-servicios">Servicios digitales para pequeños negocios</h2>
-<p>Tres cosas que hago cada día, pensadas para negocios que quieren más clientes y menos papeleo, estén donde estén.</p></div>
-<div class="servicios-principales">{servicios_inicio}</div>
+DEMOS = [
+ ("web", "Página web", "Rápida, clara en el móvil y pensada para que te encuentren.", "/diseno-paginas-web/"),
+ ("qr", "Carta QR", "Escanean la mesa y tienen tu carta. Cambias un precio y ya está.", "/carta-digital-qr-restaurantes/"),
+ ("gestion", "Programa de gestión", "Clientes, citas y presupuestos juntos, hecho a tu manera.", "/programa-gestion-negocio/"),
+]
+demos_html = "".join(f"""<article class="demo">
+{escenario([k], ETIQUETAS[k])}
+<div class="demo-pie"><h3>{t}</h3><p>{d}</p><a class="demo-enlace" href="{u}">{ROMBO_MINI}<span>Cómo lo hacemos</span></a></div>
+</article>""" for k, t, d, u in DEMOS)
+
+indice_html = "".join(f"""<li><a class="fila-servicio" href="{u}" data-icono="{i}">
+<span class="fs-nombre">{t}</span><span class="fs-desc">{d}</span>{ROMBO_MINI}</a></li>""" for u, t, d, i in [
+ ("/diseno-paginas-web/", "Páginas web", "A medida, sin plantillas. Tuya de verdad.", "web"),
+ ("/carta-digital-qr-restaurantes/", "Cartas QR", "Para bares y restaurantes, con alérgenos e idiomas.", "qr"),
+ ("/programa-gestion-negocio/", "Programas de gestión", "Lo que hoy llevas en libretas y Excel, en un sitio.", "gestion"),
+])
+ICONOS_OCULTOS = "".join(f'<template id="icono-{k}">{IC[k]}</template>' for k in ("web", "qr", "gestion"))
+
+cuerpo_inicio = f"""
+<section class="hp" aria-labelledby="titulo">
+ <div class="hp-azulejo" aria-hidden="true">{ROMBO_GRANDE}</div>
+ <div class="envoltura hp-rejilla">
+  <h1 id="titulo" class="hp-titulo"><span class="hp-l" data-prof="1">Páginas web,</span> <span class="hp-l hp-sangria" data-prof="-1.4">cartas QR</span> <span class="hp-l" data-prof=".8">y programas</span> <span class="hp-l hp-sangria2" data-prof="-.6">de gestión</span></h1>
+  <div class="hp-lado">
+   <p class="hp-gancho">Nos has encontrado. Así te encontrarán a ti.</p>
+   <p>Esta web podría ser la tuya: rápida, clara y hecha para que tus clientes te escriban. Webs, cartas QR y programas para negocios de toda España.</p>
+   <a class="boton boton-principal boton-grande" href="{wa()}" rel="noopener">{WA_SVG} Escríbenos por WhatsApp</a>
+   <p class="hp-nota">Presupuesto cerrado. Sin permanencia. El dominio, a tu nombre.</p>
+  </div>
+ </div>
+ <div class="hp-scroll" aria-hidden="true"><span></span></div>
+</section>
+
+<section class="sectores-cinta" aria-label="Negocios con los que trabajo">
+<ul class="sectores"><li>Restaurantes</li><li>Bares y cafeterías</li><li>Peluquerías y estética</li><li>Talleres</li><li>Tapicerías</li><li>Clínicas y fisioterapia</li><li>Tiendas</li><li>Academias</li><li>Gimnasios</li><li>Inmobiliarias</li><li>Reformas</li><li>Autónomos</li></ul>
+</section>
+
+<section class="demos" id="servicios" aria-labelledby="t-demos">
+ <div class="demos-pin">
+  <div class="envoltura demos-cabecera"><h2 id="t-demos">Míralo funcionando</h2><p class="demos-pista-txt" aria-hidden="true">Sigue bajando</p></div>
+  <div class="demos-pista">{demos_html}</div>
+ </div>
+</section>
+
+<section class="indice" aria-labelledby="t-indice"><div class="envoltura">
+ <h2 id="t-indice">Lo que hacemos</h2>
+ <ul class="indice-lista">{indice_html}</ul>
+ {ICONOS_OCULTOS}
 </div></section>
 
 {seccion_construye()}
-<section class="extras" aria-labelledby="t-extras"><div class="envoltura">
-<div class="intro-seccion"><h2 id="t-extras">Y todo lo que lo rodea</h2></div>
-<div class="lista-extras">
-<div class="extra"><h3>Tiendas online</h3><p>Vende tus productos por internet con pago con tarjeta o Bizum y gestión de pedidos sencilla.</p></div>
-<div class="extra"><h3>Posicionamiento en Google</h3><p>SEO para aparecer en tu ciudad o en toda España, y ficha de Google Business Profile bien configurada.</p></div>
-<div class="extra"><h3>Mantenimiento y hosting</h3><p>Copias de seguridad, actualizaciones y cambios cuando los necesites.</p></div>
-<div class="extra"><h3>Renovación de webs antiguas</h3><p>Si tu web es lenta o no se ve bien en el móvil, la rehago conservando lo que ya posiciona.</p></div>
-<div class="extra"><h3>Reservas y citas</h3><p>Sistema de reservas conectado a tu agenda para dejar de apuntarlo todo a mano.</p></div>
-<div class="extra"><h3>Correo profesional</h3><p>Direcciones con tu dominio, configuradas en tu móvil y ordenador.</p></div>
-</div></div></section>
-
-<section aria-labelledby="t-sectores"><div class="envoltura">
-<div class="intro-seccion"><h2 id="t-sectores">Negocios con los que trabajo</h2>
-<p>Cada sector tiene sus necesidades. Estos son algunos de los negocios para los que tiene sentido lo que hago.</p></div>
-<ul class="sectores"><li>Restaurantes</li><li>Bares y cafeterías</li><li>Tiendas y comercios</li><li>Peluquerías y estética</li><li>Talleres</li><li>Clínicas y fisioterapia</li><li>Academias</li><li>Gimnasios</li><li>Inmobiliarias</li><li>Reformas y construcción</li><li>Tapicerías y oficios</li><li>Autónomos y profesionales</li></ul>
-</div></section>
-
-<section id="como-trabajo" class="extras" aria-labelledby="t-proceso"><div class="envoltura">
-<div class="intro-seccion"><h2 id="t-proceso">Cómo trabajo</h2><p>Un proceso corto y claro, estés en Castellón o en cualquier punto de España.</p></div>
-<ol class="pasos">
-<li><h3>Hablamos</h3><p>Me cuentas tu negocio y qué necesitas por WhatsApp.</p></li>
-<li><h3>Presupuesto cerrado</h3><p>Te envío qué incluye, el precio final y el plazo. Sin letra pequeña.</p></li>
-<li><h3>Diseño y desarrollo</h3><p>Ves avances reales y pides cambios antes de publicar.</p></li>
-<li><h3>Publicación y soporte</h3><p>Lo pongo en marcha, te enseño a usarlo y sigo a tu lado para lo que necesites.</p></li>
-</ol></div></section>
-
-<section class="motivos" aria-labelledby="t-motivos"><div class="envoltura">
-<div class="intro-seccion"><h2 id="t-motivos">Por qué trabajar conmigo</h2>
-<p>No soy una agencia con intermediarios. Soy Jorge, desarrollador web, y la persona que te atiende es la que hace el trabajo.</p></div>
-<div class="lista-motivos">
-<div><h3>Trato directo</h3><p>Un solo interlocutor que conoce tu proyecto y responde rápido.</p></div>
-<div><h3>Hecho a medida</h3><p>Programo cada proyecto, así que se adapta a ti y no al revés.</p></div>
-<div><h3>Pensado para Google</h3><p>Velocidad, estructura y datos para buscadores desde el primer día.</p></div>
-<div><h3>Todo es tuyo</h3><p>Dominio a tu nombre y sin permanencia. Si te vas, te lo llevas.</p></div>
-<div><h3>En toda España</h3><p>Trabajo en remoto con cualquier provincia y en persona en Castellón.</p></div>
-<div><h3>Sin datos innecesarios</h3><p>Webs sin formularios ni cookies de seguimiento si no te hacen falta.</p></div>
-</div></div></section>
 
 {faq_html(FAQ_INICIO)}
-{contacto_html()}
-'''
-escribir("/", pagina("/", "Diseño de páginas web, cartas QR y programas de gestión | digitalcrm",
-    "Diseño de páginas web, cartas digitales con QR para restaurantes y programas a medida para gestionar tu negocio. Trabajo en toda España desde Castellón. Presupuesto cerrado y sin compromiso.",
+
+<section id="contacto" class="cierre" aria-labelledby="t-cierre">
+ <div class="envoltura">
+  <h2 id="t-cierre" class="cierre-titulo">¿Hablamos?</h2>
+  <div class="cierre-fila">
+   <p>Cuéntanos tu negocio en un mensaje. Te respondemos con una idea clara y un precio cerrado.</p>
+   <a class="cierre-boton" href="{wa()}" rel="noopener" aria-label="Escríbenos por WhatsApp al {TEL_VISIBLE}">
+    <svg class="cierre-aro" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circulo" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#circulo">ESCRÍBENOS POR WHATSAPP ✦ ESCRÍBENOS POR WHATSAPP ✦ </textPath></text></svg>
+    <span class="cierre-icono">{WA_SVG}</span>
+   </a>
+  </div>
+  <p class="cierre-tel">WhatsApp {TEL_VISIBLE}</p>
+ </div>
+</section>
+"""
+escribir("/", pagina("/", "Diseño web, carta QR y programas de gestión | digitalcrm",
+    "Páginas web, cartas QR para restaurantes y programas de gestión a medida. Desde Castellón para toda España. Presupuesto cerrado y sin permanencia.",
     cuerpo_inicio, [faq_schema(FAQ_INICIO, DOMINIO + "/")], og_img="og-inicio.png",
     og_titulo="Páginas web, cartas QR y programas de gestión"))
 
@@ -310,22 +318,22 @@ escribir("/", pagina("/", "Diseño de páginas web, cartas QR y programas de ges
 # =====================================================================
 R = "/diseno-paginas-web/"
 FAQ_WEB = [
- ("¿Cuánto cuesta una página web profesional?", "Depende del número de secciones, de si necesitas tienda, reservas o varios idiomas. Te envío un presupuesto cerrado con todo lo que incluye antes de empezar."),
+ ("¿Cuánto cuesta una página web profesional?", "Depende del número de secciones, de si necesitas tienda, reservas o varios idiomas. Te enviamos un presupuesto cerrado con todo lo que incluye antes de empezar."),
  ("¿Cuánto tiempo tarda en estar lista?", "Una web de presentación suele estar publicada en una o dos semanas desde que tengo los textos y las fotos. Si no tienes textos, te ayudo a redactarlos."),
- ("¿Usas WordPress o plantillas?", "Programo cada web a medida. Así carga más rápido, es más segura y no depende de plugins que haya que actualizar constantemente."),
- ("¿La web aparecerá en Google?", "Sale preparada con todo lo técnico que Google valora: velocidad, estructura, datos estructurados y adaptación a móvil. El posicionamiento depende también de la competencia y del contenido, y te explico qué hacer para mejorarlo con el tiempo."),
- ("¿Puedo hacer cambios después?", "Sí. Puedes pedirme cambios cuando los necesites o contratar un mantenimiento mensual si prefieres olvidarte."),
- ("¿Trabajas con negocios de otras provincias?", "Sí, trabajo en remoto con toda España. Todo se gestiona por WhatsApp."),
+ ("¿Usas WordPress o plantillas?", "Programamos cada web a medida. Así carga más rápido, es más segura y no depende de plugins que haya que actualizar constantemente."),
+ ("¿La web aparecerá en Google?", "Sale preparada con todo lo técnico que Google valora: velocidad, estructura, datos estructurados y adaptación a móvil. El posicionamiento depende también de la competencia y del contenido, y te explicamos qué hacer para mejorarlo con el tiempo."),
+ ("¿Puedo hacer cambios después?", "Sí. Puedes pedirnos cambios cuando los necesites o contratar un mantenimiento mensual si prefieres olvidarte."),
+ ("¿Trabajas con negocios de otras provincias?", "Sí, trabajamos en remoto con toda España. Todo se gestiona por WhatsApp."),
 ]
 cuerpo_web = portada_servicio([("Inicio", "/"), ("Diseño de páginas web", R)],
   "Diseño de páginas web profesionales para negocios",
   "Webs a medida, rápidas y adaptadas al móvil, preparadas para que te encuentren en Google. Para negocios, autónomos y profesionales de toda España.",
-  "web", "Hola Jorge, quiero presupuesto para una página web", ["Presupuesto cerrado", "Diseño a medida", "Dominio a tu nombre"]) + f'''
+  "web", "Hola, quiero presupuesto para una página web", ["Presupuesto cerrado", "Diseño a medida", "Dominio a tu nombre"]) + f'''
 <section aria-labelledby="t-incluye"><div class="envoltura dos-columnas">
 <div class="texto"><h2 id="t-incluye">Una web que trabaja para tu negocio</h2>
 <p>Tu página web es lo primero que ve un cliente cuando te busca. Si tarda en cargar, no se ve bien en el móvil o no explica claramente lo que haces, ese cliente se va a la competencia en segundos.</p>
-<p>Diseño cada web desde cero pensando en tu negocio y en quien te busca: qué necesita saber, qué le da confianza y cómo puede contactarte con un solo toque. El resultado es una web clara, rápida y fácil de mantener.</p>
-<p>No uso plantillas genéricas ni constructores pesados. Programo cada página a medida, lo que se traduce en tiempos de carga muy bajos, mejor posición en Google y menos problemas de seguridad.</p></div>
+<p>Diseñamos cada web desde cero pensando en tu negocio y en quien te busca: qué necesita saber, qué le da confianza y cómo puede contactarte con un solo toque. El resultado es una web clara, rápida y fácil de mantener.</p>
+<p>No usamos plantillas genéricas ni constructores pesados. Programamos cada página a medida, lo que se traduce en tiempos de carga muy bajos, mejor posición en Google y menos problemas de seguridad.</p></div>
 <div><h2>Qué incluye</h2><ul class="lista-marcas">
 <li>Diseño a medida con tu logo, colores y fotos</li>
 <li>Adaptación completa a móvil y tablet</li>
@@ -339,7 +347,7 @@ cuerpo_web = portada_servicio([("Inicio", "/"), ("Diseño de páginas web", R)],
 </ul></div></div></section>
 
 <section class="extras" aria-labelledby="t-tipos"><div class="envoltura">
-<div class="intro-seccion"><h2 id="t-tipos">Tipos de web que hago</h2></div>
+<div class="intro-seccion"><h2 id="t-tipos">Tipos de web que hacemos</h2></div>
 <div class="lista-extras">
 <div class="extra"><h3>Web de presentación</h3><p>Para mostrar tus servicios, horarios, ubicación y que te contacten. Ideal para comercios, oficios y profesionales.</p></div>
 <div class="extra"><h3>Web para restaurantes</h3><p>Con carta digital, fotos del local, horarios y botón para reservar por teléfono o WhatsApp.</p></div>
@@ -358,28 +366,28 @@ cuerpo_web = portada_servicio([("Inicio", "/"), ("Diseño de páginas web", R)],
 <tr><th scope="row">Posicionamiento en Google</th><td class="si">Preparada desde el inicio</td><td>Limitado por la plataforma</td></tr>
 <tr><th scope="row">Diseño</th><td class="si">Único para tu negocio</td><td>Plantillas que usan miles de webs</td></tr>
 <tr><th scope="row">Propiedad</th><td class="si">La web es tuya y te la llevas</td><td>Depende de la plataforma y su cuota</td></tr>
-<tr><th scope="row">Tu tiempo</th><td class="si">Me encargo yo</td><td>Lo haces tú</td></tr>
+<tr><th scope="row">Tu tiempo</th><td class="si">Nos encargamos nosotros</td><td>Lo haces tú</td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="extras" aria-labelledby="t-pasos"><div class="envoltura">
 <div class="intro-seccion"><h2 id="t-pasos">Cómo hacemos tu web</h2></div>
 <ol class="pasos">
-<li><h3>Me cuentas tu negocio</h3><p>Qué ofreces, a quién y qué quieres que haga la web.</p></li>
-<li><h3>Presupuesto y estructura</h3><p>Te propongo las secciones y te doy precio y plazo cerrados.</p></li>
+<li><h3>Nos cuentas tu negocio</h3><p>Qué ofreces, a quién y qué quieres que haga la web.</p></li>
+<li><h3>Presupuesto y estructura</h3><p>Te proponemos las secciones y te damos precio y plazo cerrados.</p></li>
 <li><h3>Diseño y revisiones</h3><p>Ves la web en construcción y pides los cambios que quieras.</p></li>
-<li><h3>Publicación</h3><p>La subo a tu dominio, la doy de alta en Google y te explico cómo va.</p></li>
+<li><h3>Publicación</h3><p>La subimos a tu dominio, la damos de alta en Google y te explicamos cómo va.</p></li>
 </ol></div></section>
 
 {faq_html(FAQ_WEB, "Preguntas sobre páginas web")}
-{contacto_html("Pide presupuesto para tu web", "Cuéntame a qué se dedica tu negocio y qué te gustaría tener en la web. Te respondo con un presupuesto cerrado y sin compromiso.", "Hola Jorge, quiero presupuesto para una página web")}
+{contacto_html("Pide presupuesto para tu web", "Cuéntanos a qué se dedica tu negocio y qué te gustaría tener en la web. Te respondemos con un presupuesto cerrado y sin compromiso.", "Hola, quiero presupuesto para una página web")}
 {relacionados_html(R)}
 '''
-escribir(R, pagina(R, "Diseño de páginas web profesionales a medida para negocios | digitalcrm",
-  "Diseño de páginas web a medida, rápidas y preparadas para Google. Webs para negocios, restaurantes y autónomos en toda España. Presupuesto cerrado y sin permanencia.",
+escribir(R, pagina(R, "Diseño de páginas web para negocios y autónomos | digitalcrm",
+  "Páginas web a medida, rápidas en el móvil y preparadas para Google. Para negocios y autónomos de toda España. Presupuesto cerrado.",
   cuerpo_web, [servicio_schema("Diseño de páginas web", "Diseño y desarrollo web", "Diseño de páginas web a medida, rápidas, adaptadas a móvil y preparadas para Google.", DOMINIO + R),
                migas_schema([("Inicio", "/"), ("Diseño de páginas web", R)]), faq_schema(FAQ_WEB, DOMINIO + R)],
-  og_img="og-web.png", mensaje_wa="Hola Jorge, quiero presupuesto para una página web"))
+  og_img="og-web.png", mensaje_wa="Hola, quiero presupuesto para una página web"))
 
 # =====================================================================
 # CARTA DIGITAL QR
@@ -387,16 +395,17 @@ escribir(R, pagina(R, "Diseño de páginas web profesionales a medida para negoc
 R = "/carta-digital-qr-restaurantes/"
 FAQ_QR = [
  ("¿Qué es una carta digital con QR?", "Es la carta de tu restaurante en formato web. El cliente escanea con la cámara del móvil un código QR que tienes en la mesa y la carta se abre al momento, sin descargar ninguna aplicación."),
- ("¿Puedo cambiar platos y precios yo mismo?", "Sí. Desde un panel sencillo cambias platos, precios, fotos o el menú del día, y los cambios se ven al instante. El QR de las mesas no cambia, así que no hay que volver a imprimir nada."),
+ ("¿Puedo cambiar platos y precios yo mismo?", "Sí. Desde un panel sencillo cambias platos, precios, fotos o el menú del día, y los cambios se ven al instante. El QR de las mesas no cambia, y la versión para imprimir se actualiza sola."),
  ("¿Es obligatorio mostrar los alérgenos?", "Los establecimientos de hostelería tienen que informar de los alérgenos de sus platos. En la carta digital cada plato muestra sus alérgenos con iconos claros, lo que facilita cumplir con esa información."),
  ("¿Puedo tener la carta en varios idiomas?", "Sí. El cliente elige el idioma y ve la carta traducida. Es muy útil en zonas turísticas."),
+ ("¿La carta QR sustituye a la carta en papel?", "Mejor que no: la normativa de consumo pide que la carta esté a la vista. Por eso la carta QR viene con una versión lista para imprimir que se actualiza con cada cambio."),
  ("¿Necesito una página web para tener la carta QR?", "No. La carta puede funcionar por sí sola, aunque si quieres también la integro en tu página web para que aparezca en Google."),
  ("¿Sirve para bares, cafeterías y hoteles?", "Sí. Sirve para cualquier negocio de hostelería: restaurantes, bares, cafeterías, heladerías, chiringuitos, hoteles o food trucks, en cualquier parte de España."),
 ]
 cuerpo_qr = portada_servicio([("Inicio", "/"), ("Carta digital con QR", R)],
   "Carta digital con QR para restaurantes y bares",
-  "Tus clientes escanean el código de la mesa y ven tu carta en el móvil, con fotos, precios y alérgenos. Tú la actualizas cuando quieras, sin reimprimir nada.",
-  "qr", "Hola Jorge, quiero información sobre la carta digital con QR", ["Sin aplicaciones", "Varios idiomas", "Cambios al momento"]) + f'''
+  "Tus clientes escanean el código de la mesa y ven tu carta en el móvil, con fotos, precios y alérgenos. La cambias desde el móvil y sale también lista para imprimir.",
+  "qr", "Hola, quiero información sobre la carta digital con QR", ["Sin aplicaciones", "Varios idiomas", "Cambios al momento"]) + f'''
 <section aria-labelledby="t-porque"><div class="envoltura dos-columnas">
 <div class="texto"><h2 id="t-porque">Tu carta, siempre al día</h2>
 <p>Cambiar un precio en una carta impresa significa volver a imprimir todas. Con una carta digital con QR, cambias el precio desde el móvil y en ese mismo segundo lo ven todos tus clientes.</p>
@@ -411,6 +420,7 @@ cuerpo_qr = portada_servicio([("Inicio", "/"), ("Carta digital con QR", R)],
 <li>Panel sencillo para editar platos y precios</li>
 <li>Marcar platos como agotados</li>
 <li>Códigos QR listos para imprimir en mesas</li>
+<li>Versión de la carta lista para imprimir</li>
 <li>Botón de llamada y cómo llegar</li>
 </ul></div></div></section>
 
@@ -435,50 +445,52 @@ cuerpo_qr = portada_servicio([("Inicio", "/"), ("Carta digital con QR", R)],
 <section class="extras" aria-labelledby="t-pasos"><div class="envoltura">
 <div class="intro-seccion"><h2 id="t-pasos">Cómo la ponemos en marcha</h2></div>
 <ol class="pasos">
-<li><h3>Me envías la carta</h3><p>Una foto de tu carta actual, un PDF o una lista de platos y precios.</p></li>
-<li><h3>La diseño</h3><p>Con tu imagen, los alérgenos de cada plato y los idiomas que necesites.</p></li>
+<li><h3>Nos envías la carta</h3><p>Una foto de tu carta actual, un PDF o una lista de platos y precios.</p></li>
+<li><h3>La diseñamos</h3><p>Con tu imagen, los alérgenos de cada plato y los idiomas que necesites.</p></li>
 <li><h3>La revisas</h3><p>Pruebas la carta en tu móvil y ajustamos lo que haga falta.</p></li>
-<li><h3>Imprimes los QR</h3><p>Te entrego los códigos listos para mesas, barra o escaparate.</p></li>
+<li><h3>Imprimes los QR</h3><p>Te entregamos los códigos listos para mesas, barra o escaparate.</p></li>
 </ol></div></section>
 
 {faq_html(FAQ_QR, "Preguntas sobre la carta digital")}
-{contacto_html("Pide tu carta digital", "Envíame por WhatsApp una foto de tu carta actual y te preparo un presupuesto cerrado para pasarla a digital.", "Hola Jorge, quiero información sobre la carta digital con QR")}
+{contacto_html("Pide tu carta digital", "Envíanos por WhatsApp una foto de tu carta actual y te preparamos un presupuesto cerrado para pasarla a digital.", "Hola, quiero información sobre la carta digital con QR")}
 {relacionados_html(R)}
 '''
 escribir(R, pagina(R, "Carta digital con QR para restaurantes y bares | digitalcrm",
-  "Carta digital con código QR para restaurantes, bares y cafeterías de toda España. Con alérgenos, varios idiomas y cambios de precios al momento, sin reimprimir.",
+  "Carta QR para bares y restaurantes con los 14 alérgenos, varios idiomas y versión para imprimir. Cambias precios desde el móvil. Toda España.",
   cuerpo_qr, [servicio_schema("Carta digital con QR para restaurantes", "Carta digital para hostelería", "Carta online con código QR, alérgenos, varios idiomas y edición al momento.", DOMINIO + R),
               migas_schema([("Inicio", "/"), ("Carta digital con QR", R)]), faq_schema(FAQ_QR, DOMINIO + R)],
-  og_img="og-qr.png", mensaje_wa="Hola Jorge, quiero información sobre la carta digital con QR"))
+  og_img="og-qr.png", mensaje_wa="Hola, quiero información sobre la carta digital con QR"))
 
 # =====================================================================
 # PROGRAMA DE GESTIÓN
 # =====================================================================
 R = "/programa-gestion-negocio/"
 FAQ_GES = [
- ("¿Qué es un programa de gestión a medida?", "Es una aplicación hecha para tu forma de trabajar: clientes, citas, pedidos, stock, presupuestos o facturas en un solo sitio. En lugar de adaptarte tú a un programa genérico, el programa se adapta a ti. Algunos lo llaman CRM."),
+ ("¿Y las facturas y Verifactu?", "El programa prepara presupuestos y órdenes de trabajo y conecta con un programa de facturación ya certificado para Verifactu, así cumples la normativa sin cambiar tu forma de trabajar."),
+ ("¿Qué es un programa de gestión a medida?", "Es una aplicación hecha para tu forma de trabajar: clientes, citas, pedidos, stock o presupuestos en un solo sitio. En lugar de adaptarte tú a un programa genérico, el programa se adapta a ti. Algunos lo llaman CRM."),
  ("¿Necesito instalar algo?", "No. Funciona desde el navegador del ordenador, la tablet o el móvil, así que puedes consultarlo estés donde estés."),
- ("¿Qué pasa con mis hojas de Excel actuales?", "Puedo importar los datos que ya tienes en Excel o en otros programas para que no empieces de cero."),
+ ("¿Qué pasa con mis hojas de Excel actuales?", "Podemos importar los datos que ya tienes en Excel o en otros programas para que no empieces de cero."),
  ("¿Pueden usarlo varias personas?", "Sí. Cada persona tiene su usuario y puedes decidir qué puede ver o modificar cada una."),
  ("¿Cuánto cuesta un programa a medida?", "Depende de las funciones que necesites. Lo normal es empezar con lo imprescindible y ampliarlo por fases, con un presupuesto cerrado para cada una."),
- ("¿Es mejor que un programa de suscripción?", "Depende del negocio. Un programa a medida tiene sentido cuando los programas genéricos te obligan a trabajar de una forma que no encaja, te cobran por funciones que no usas o te falta algo concreto. Te lo digo con sinceridad cuando hablemos."),
+ ("¿Es mejor que un programa de suscripción?", "Depende del negocio. Un programa a medida tiene sentido cuando los programas genéricos te obligan a trabajar de una forma que no encaja, te cobran por funciones que no usas o te falta algo concreto. Te lo diremos con sinceridad cuando hablemos."),
 ]
 cuerpo_ges = portada_servicio([("Inicio", "/"), ("Programa de gestión", R)],
   "Programa para gestionar tu negocio, hecho a tu medida",
-  "Clientes, citas, pedidos, stock, presupuestos y facturas en un solo sitio. Un programa que se adapta a cómo trabajas, desde el ordenador o el móvil.",
-  "gestion", "Hola Jorge, quiero información sobre un programa de gestión", ["Sin instalar nada", "Datos importados", "Por fases"]) + f'''
+  "Clientes, citas, pedidos, stock y presupuestos en un solo sitio. Un programa que se adapta a cómo trabajas, desde el ordenador o el móvil.",
+  "gestion", "Hola, quiero información sobre un programa de gestión", ["Sin instalar nada", "Datos importados", "Por fases"]) + f'''
 <section aria-labelledby="t-problema"><div class="envoltura dos-columnas">
 <div class="texto"><h2 id="t-problema">Deja de perseguir papeles y hojas de Excel</h2>
 <p>Muchos negocios llevan los clientes en una libreta, las citas en el móvil, los pedidos en un Excel y las facturas en otro programa. Cuando algo se pierde, se pierde tiempo y a veces dinero.</p>
 <p>Un programa de gestión a medida reúne todo eso en un solo lugar, con las pantallas y los botones que tu negocio necesita, y nada más. Sin menús eternos ni funciones que nunca vas a usar.</p>
-<p>Lo desarrollo contigo, empezando por lo más urgente, para que lo estés usando pronto y lo vayamos mejorando con lo que aprendas en el día a día.</p></div>
+<p>Lo desarrollamos contigo, empezando por lo más urgente, para que lo estés usando pronto y lo vayamos mejorando con lo que aprendas en el día a día.</p></div>
 <div><h2>Qué puede hacer</h2><ul class="lista-marcas">
 <li>Fichas de clientes con historial completo</li>
 <li>Agenda de citas y reservas</li>
 <li>Pedidos y seguimiento de trabajos</li>
 <li>Control de stock y proveedores</li>
-<li>Presupuestos y facturas</li>
-<li>Recordatorios y avisos</li>
+<li>Presupuestos, albaranes y órdenes de trabajo</li>
+<li>Facturas con un programa certificado para Verifactu</li>
+<li>Recordatorios y avisos por WhatsApp</li>
 <li>Usuarios con distintos permisos</li>
 <li>Informes de ventas y actividad</li>
 <li>Importación de tus datos actuales</li>
@@ -510,21 +522,21 @@ cuerpo_ges = portada_servicio([("Inicio", "/"), ("Programa de gestión", R)],
 <section class="extras" aria-labelledby="t-pasos"><div class="envoltura">
 <div class="intro-seccion"><h2 id="t-pasos">Cómo lo desarrollamos</h2></div>
 <ol class="pasos">
-<li><h3>Analizamos tu día a día</h3><p>Me explicas cómo trabajas ahora y qué te hace perder más tiempo.</p></li>
+<li><h3>Analizamos tu día a día</h3><p>Nos explicas cómo trabajas ahora y qué te hace perder más tiempo.</p></li>
 <li><h3>Primera fase</h3><p>Definimos lo imprescindible, con precio y plazo cerrados.</p></li>
 <li><h3>Pruebas reales</h3><p>Lo usas con datos de verdad y ajustamos lo que haga falta.</p></li>
 <li><h3>Ampliaciones</h3><p>Añadimos nuevas funciones cuando las necesites.</p></li>
 </ol></div></section>
 
 {faq_html(FAQ_GES, "Preguntas sobre programas de gestión")}
-{contacto_html("Cuéntame cómo trabajas", "Explícame por WhatsApp a qué se dedica tu negocio y qué te gustaría controlar mejor. Te digo con sinceridad si un programa a medida tiene sentido para ti.", "Hola Jorge, quiero información sobre un programa de gestión")}
+{contacto_html("Cuéntanos cómo trabajas", "Explícanos por WhatsApp a qué se dedica tu negocio y qué te gustaría controlar mejor. Te decimos con sinceridad si un programa a medida tiene sentido para ti.", "Hola, quiero información sobre un programa de gestión")}
 {relacionados_html(R)}
 '''
-escribir(R, pagina(R, "Programa de gestión a medida para tu negocio | digitalcrm",
-  "Programa para gestionar tu negocio hecho a medida: clientes, citas, pedidos, stock y facturas en un solo sitio, desde el ordenador o el móvil. Para negocios de toda España.",
-  cuerpo_ges, [servicio_schema("Programa de gestión a medida", "Desarrollo de software de gestión", "Programa para gestionar clientes, citas, pedidos, stock, presupuestos y facturas, hecho a medida.", DOMINIO + R),
+escribir(R, pagina(R, "Programa de gestión a medida para pymes | digitalcrm",
+  "Programa de gestión a medida: clientes, citas, pedidos y stock en un solo sitio, desde el móvil. Sin cuotas por usuario. Para pymes de toda España.",
+  cuerpo_ges, [servicio_schema("Programa de gestión a medida", "Desarrollo de software de gestión", "Programa para gestionar clientes, citas, pedidos, stock y presupuestos, hecho a medida.", DOMINIO + R),
                migas_schema([("Inicio", "/"), ("Programa de gestión", R)]), faq_schema(FAQ_GES, DOMINIO + R)],
-  og_img="og-gestion.png", mensaje_wa="Hola Jorge, quiero información sobre un programa de gestión"))
+  og_img="og-gestion.png", mensaje_wa="Hola, quiero información sobre un programa de gestión"))
 
 # =====================================================================
 # LEGALES
@@ -593,7 +605,7 @@ RewriteRule ^(.*/)?index\\.html$ /$1 [L,R=301]
 AddType font/woff2 .woff2
 ''')
 with open(f"{SALIDA}/estilos.css", "w", encoding="utf-8") as f:
-    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "consentimiento.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "lenis.css"), encoding="utf-8").read())
+    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "consentimiento.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "lenis.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "v2.css"), encoding="utf-8").read())
 shutil.copy(os.path.join(AQUI, "dinamico.js"), f"{SALIDA}/dinamico.js")
 shutil.copy(os.path.join(AQUI, "interactivo.js"), f"{SALIDA}/interactivo.js")
 shutil.copy(os.path.join(AQUI, "consentimiento.js"), f"{SALIDA}/consentimiento.js")

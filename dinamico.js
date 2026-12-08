@@ -11,7 +11,7 @@
   sombra();
 
   /* Aparición de bloques al hacer scroll */
-  var sel = ".intro-seccion,.servicio,.extra,.lista-motivos>div,.pasos li,.faq details,.tarjeta-contacto,.relacionado,.tabla-envoltura,.dos-columnas>div";
+  var sel = ".nada-que-revelar";  /* sin fundido genérico en cada sección */
   if (!sinMovimiento && hayIO) {
     var io = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {

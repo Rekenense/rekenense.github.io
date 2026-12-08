@@ -7,7 +7,7 @@ def pieza(clase, a, b, estilo="", contenido=""):
 
 def seccion_construye():
     pasos = [
-        ("Estructura", "Ordeno lo que necesita saber tu cliente: qué haces, dónde estás y cómo contactarte. Nada sobra."),
+        ("Estructura", "Ordenamos lo que necesita saber tu cliente: qué haces, dónde estás y cómo contactarte. Nada sobra."),
         ("Diseño", "Tu logo, tus colores y una tipografía con carácter. Una imagen propia, no una plantilla repetida."),
         ("Contenido", "Textos claros, fotos de tu negocio y un botón de WhatsApp siempre a mano."),
         ("Móvil y Google", "Se adapta a cualquier pantalla, carga rápido y sale preparada para aparecer en las búsquedas."),
@@ -25,7 +25,7 @@ def seccion_construye():
         pieza("p-tarj t3", .56, .66, "--dy:200px;--rot:8deg"),
     ])
     return f'''
-<section class="construye" aria-labelledby="t-construye">
+<section class="construye" id="como-se-hace" aria-labelledby="t-construye">
 <div class="construye-pista">
 <div class="construye-fijo envoltura">
  <div class="construye-texto">

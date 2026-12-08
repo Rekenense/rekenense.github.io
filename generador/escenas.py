@@ -76,7 +76,7 @@ def escena_gestion():
   </div>
  </div>
  <div class="aviso-cita">{CHECK}<span><b>Nueva cita</b> Viernes 17:00</span></div>
- <div class="etiqueta-escena e-ges"><span>Clientes</span><span>Citas</span><span>Facturas</span></div>
+ <div class="etiqueta-escena e-ges"><span>Clientes</span><span>Citas</span><span>Presupuestos</span></div>
 </div>'''
 
 
