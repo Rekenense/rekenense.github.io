@@ -4,10 +4,20 @@ import json, os, sys, shutil, datetime, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from escenas import escenario
 from construye import seccion_construye
+import legales
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 DOMINIO = "https://rekenense.github.io"   # <- cambiar por el dominio definitivo (p. ej. https://digitalcrm.es)
-VISTA_PREVIA = True   # <- poner en False al pasar al dominio definitivo: permite que Google indexe la web
+VISTA_PREVIA = True
+# Google Analytics 4: pega aquí tu ID de medición (G-XXXXXXXXXX). Vacío = sin Analytics, sin cookies y sin aviso.
+GA_ID = ""
+# Datos del titular que exige la LSSI (art. 10) y el RGPD. Lo que quede vacío se marca como pendiente en las páginas legales.
+TITULAR = {
+    "nombre": "",      # nombre y apellidos
+    "nif": "",         # para una persona física, el NIF es el DNI
+    "domicilio": "",   # dirección postal
+    "email": "",       # se añadirá al tener dominio
+}   # <- poner en False al pasar al dominio definitivo: permite que Google indexe la web
 TEL = "635502133"
 TEL_INT = "+34" + TEL
 TEL_VISIBLE = "635 502 133"
@@ -93,6 +103,9 @@ def migas_html(items):
             lis.append(f'<li><a href="{u}">{n}</a></li>')
     return f'<nav class="migas" aria-label="Migas de pan"><ol>{"".join(lis)}</ol></nav>'
 
+SCRIPTS_GA = (f'\n<script>window.DCRM_GA="{GA_ID}"</script>\n<script src="/consentimiento.js?v={VERSION}" defer></script>') if GA_ID else ""
+ENLACE_COOKIES = ' · <button type="button" class="boton-enlace" data-configurar-cookies>Configurar cookies</button>' if GA_ID else ""
+
 def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio.png", og_titulo=None, indexar=True, mensaje_wa="Hola Jorge, quiero un presupuesto"):
     url = DOMINIO + ruta
     grafo = [NEGOCIO, {"@type": "WebSite", "@id": f"{DOMINIO}/#web", "url": f"{DOMINIO}/", "name": MARCA, "inLanguage": "es-ES", "publisher": {"@id": NEGOCIO_ID}},
@@ -132,7 +145,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <script>document.documentElement.className+=" js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" mov")</script>
 <link rel="stylesheet" href="/estilos.css?v={VERSION}">
 <script src="/dinamico.js?v={VERSION}" defer></script>
-<script src="/interactivo.js?v={VERSION}" defer></script>
+<script src="/interactivo.js?v={VERSION}" defer></script>{SCRIPTS_GA}
 <script type="application/ld+json">
 {ld}
 </script>
@@ -153,7 +166,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <p>Páginas web, cartas digitales con QR y programas de gestión a medida para negocios de toda España. Desarrollador web con base en Castellón de la Plana.</p></div>
 <nav aria-label="Servicios"><h2>Servicios</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for u, t, _, _ in SERVICIOS)}</ul></nav>
 <nav aria-label="Contacto"><h2>Contacto</h2><ul><li><a href="{wa()}" rel="noopener">WhatsApp</a></li><li>{TEL_VISIBLE}</li></ul></nav>
-<p class="legal">© {datetime.date.today().year} {MARCA} · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></p>
+<p class="legal">© {datetime.date.today().year} {MARCA} · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a>{ENLACE_COOKIES}</p>
 </div></footer>
 <a class="flotante" href="{wa(mensaje_wa)}" rel="noopener" aria-label="Escribir por WhatsApp" style="color:#fff">{WA_SVG}</a>
 </body>
@@ -507,43 +520,18 @@ escribir(R, pagina(R, "Programa de gestión a medida para tu negocio | digitalcr
   og_img="og-gestion.png", mensaje_wa="Hola Jorge, quiero información sobre un programa de gestión"))
 
 # =====================================================================
-# LEGALES (sin formularios, sin cookies, sin analítica)
+# LEGALES
 # =====================================================================
 def legal(ruta, h1, contenido, desc):
     c = f'<section class="legal-pagina"><div class="envoltura texto">{migas_html([("Inicio", "/"), (h1, ruta)])}<h1>{h1}</h1>{contenido}<p><em>Última actualización: {HOY}</em></p></div></section>'
     escribir(ruta, pagina(ruta, f"{h1} | {MARCA}", desc, c, indexar=False))
 
-legal("/aviso-legal/", "Aviso legal", f'''
-<!-- PENDIENTE: la LSSI (art. 10) pide nombre completo, NIF y dirección del titular. Completar o consultar con un asesor. -->
-<h2>Titular del sitio web</h2>
-<p>Este sitio web es propiedad de Jorge <span class="aviso-pendiente">[apellidos]</span>, persona física que actúa a título particular, con residencia en Castellón de la Plana (España).</p>
-<p>Contacto: WhatsApp {TEL_VISIBLE}.</p>
-<h2>Objeto</h2>
-<p>Este sitio web tiene como finalidad informar sobre servicios de diseño de páginas web, cartas digitales y programas de gestión. El sitio no incluye formularios, registro de usuarios, venta online ni pasarela de pago.</p>
-<h2>Propiedad intelectual</h2>
-<p>Los textos, diseños, imágenes y código de este sitio web pertenecen a su titular, salvo que se indique lo contrario. No está permitida su reproducción sin autorización.</p>
-<h2>Responsabilidad</h2>
-<p>El titular procura que la información publicada sea correcta y esté actualizada, pero no se hace responsable de errores puntuales ni del uso que terceros hagan de ella. Los enlaces a sitios externos, como WhatsApp, se rigen por las condiciones de esos servicios.</p>
-<h2>Legislación aplicable</h2>
-<p>Este aviso legal se rige por la legislación española.</p>''',
- "Aviso legal del sitio web: titular, objeto, propiedad intelectual y responsabilidad.")
-
-legal("/privacidad/", "Política de privacidad", f'''
-<h2>Este sitio web no recoge datos personales</h2>
-<p>Esta web no tiene formularios de contacto, registro de usuarios, boletines ni herramientas de analítica. No solicita ni almacena datos personales de quienes la visitan.</p>
-<h2>Contacto por WhatsApp</h2>
-<p>Si decides escribir por WhatsApp, lo haces por iniciativa propia a través de ese servicio. Los datos que compartas (tu número y el contenido de la conversación) se usarán únicamente para responder a tu consulta y no se cederán a terceros. WhatsApp trata los datos según su propia política de privacidad.</p>
-<h2>Registros del servidor</h2>
-<p>Como cualquier web, el proveedor de alojamiento puede registrar de forma automática datos técnicos como la dirección IP o el navegador, con fines de seguridad y funcionamiento del servidor.</p>
-<h2>Tus derechos</h2>
-<p>Puedes pedir el acceso, rectificación o supresión de los datos que hayas facilitado escribiendo por WhatsApp al {TEL_VISIBLE}. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es).</p>''',
- "Política de privacidad: esta web no tiene formularios ni analítica y no almacena datos de sus visitantes.")
-
-legal("/cookies/", "Política de cookies", '''
-<h2>Esta web no usa cookies</h2>
-<p>Este sitio no instala cookies propias ni de terceros: no hay analítica, publicidad, redes sociales incrustadas ni mapas externos. Las fuentes tipográficas se sirven desde el propio servidor, sin conexiones a servicios de terceros.</p>
-<p>Por ese motivo no se muestra ningún aviso de cookies. Si en el futuro se añadiera alguna, esta página se actualizará y se pedirá tu consentimiento antes de instalarla.</p>''',
- "Política de cookies: este sitio web no utiliza cookies.")
+legal("/aviso-legal/", "Aviso legal", legales.aviso_legal(TITULAR, TEL_VISIBLE, DOMINIO),
+ "Aviso legal del sitio web: datos del titular, condiciones de uso y propiedad intelectual.")
+legal("/privacidad/", "Política de privacidad", legales.privacidad(TITULAR, TEL_VISIBLE, GA_ID),
+ "Política de privacidad: qué datos se tratan, para qué, durante cuánto tiempo y cómo ejercer tus derechos.")
+legal("/cookies/", "Política de cookies", legales.cookies(GA_ID, DOMINIO),
+ "Política de cookies: qué cookies usa la web y cómo aceptarlas, rechazarlas o retirar el consentimiento.")
 
 # 404
 c404 = f'''<section class="legal-pagina"><div class="envoltura texto"><h1>Esta página no existe</h1>
@@ -598,7 +586,8 @@ RewriteRule ^(.*/)?index\\.html$ /$1 [L,R=301]
 AddType font/woff2 .woff2
 ''')
 with open(f"{SALIDA}/estilos.css", "w", encoding="utf-8") as f:
-    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read())
+    f.write(open(os.path.join(AQUI, "base.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "dinamico.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "interactivo.css"), encoding="utf-8").read() + open(os.path.join(AQUI, "consentimiento.css"), encoding="utf-8").read())
 shutil.copy(os.path.join(AQUI, "dinamico.js"), f"{SALIDA}/dinamico.js")
 shutil.copy(os.path.join(AQUI, "interactivo.js"), f"{SALIDA}/interactivo.js")
+shutil.copy(os.path.join(AQUI, "consentimiento.js"), f"{SALIDA}/consentimiento.js")
 print("Generado en", SALIDA)
