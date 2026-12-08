@@ -160,9 +160,9 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema_extra=(), og_img="og-inicio
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera"><div class="envoltura">
 <a class="marca" href="/" aria-label="{MARCA}, inicio">{LOGO}{MARCA}</a>
-<nav aria-label="Principal"><ul class="menu">{nav}<li><a href="/#como-se-hace">Cómo trabajo</a></li></ul></nav>
+<nav aria-label="Principal"><ul class="menu">{nav}<li><a href="/#trabajos">Trabajos</a></li></ul></nav>
 <a class="boton boton-principal boton-cabecera" href="{wa()}" rel="noopener">Escríbenos</a>
-<details class="menu-movil"><summary>Menú</summary><ul>{nav}<li><a href="/#como-se-hace">Cómo trabajo</a></li><li><a href="{wa()}" rel="noopener">Escríbenos por WhatsApp</a></li></ul></details>
+<details class="menu-movil"><summary>Menú</summary><ul>{nav}<li><a href="/#trabajos">Trabajos</a></li><li><a href="{wa()}" rel="noopener">Escríbenos por WhatsApp</a></li></ul></details>
 </div></header>
 <main id="contenido">
 {cuerpo}
@@ -258,6 +258,21 @@ indice_html = "".join(f"""<li><a class="fila-servicio" href="{u}" data-icono="{i
 ])
 ICONOS_OCULTOS = "".join(f'<template id="icono-{k}">{IC[k]}</template>' for k in ("web", "qr", "gestion"))
 
+TRABAJOS = [
+ ("entrenadores-panel", "entrenadores-movil-alumno-hoy", "Entrenadores personales", "App de entrenamiento con marca propia", "El entrenador gestiona alumnos, rutinas y dietas, y cada alumno tiene su app en el móvil."),
+ ("hosteleria-panel", "hosteleria-movil", "Restaurante", "Control de gastos y proveedores", "Facturas de proveedores, gastos fijos e ingresos, con lo que queda por pagar siempre a la vista."),
+ ("suscripciones-panel", "", "Servicio por suscripción", "Control de suscripciones", "Clientes, fechas de renovación y avisos antes de que caduque nada, con las cuentas del año."),
+]
+SELLO = '<svg class="sello-aro" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ-sello" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#circ-sello">CAPTURA REAL ✦ PROGRAMA EN USO ✦ CAPTURA REAL ✦ PROGRAMA EN USO ✦ </textPath></text></svg>'
+trabajos_html = "".join(f"""<article class="trabajo">
+ <div class="tr-visual">
+  <figure class="tr-pantalla"><img src="/img/trabajos/{img}.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Captura real del programa {t.lower()}, con datos de ejemplo"></figure>
+  {f'<figure class="tr-movil"><img src="/img/trabajos/{mov}.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Versión móvil del programa {t.lower()}"></figure>' if mov else ''}
+  <div class="sello" aria-hidden="true">{SELLO}<span>{ROMBO_MINI}</span></div>
+ </div>
+ <div class="tr-texto"><p class="tr-sector">{sec}</p><h3>{t}</h3><p>{d}</p></div>
+</article>""" for img, mov, sec, t, d in TRABAJOS)
+
 cuerpo_inicio = f"""
 <section class="hp" aria-labelledby="titulo">
  <div class="hp-azulejo" aria-hidden="true">{ROMBO_GRANDE}</div>
@@ -289,6 +304,14 @@ cuerpo_inicio = f"""
  <ul class="indice-lista">{indice_html}</ul>
  {ICONOS_OCULTOS}
 </div></section>
+
+<section class="trabajos" id="trabajos" aria-labelledby="t-trabajos">
+ <div class="envoltura">
+  <div class="trabajos-cabecera"><h2 id="t-trabajos">Hecho para nuestros clientes</h2>
+  <p class="trabajos-nota">Capturas reales de programas en uso. Los datos que se ven son de ejemplo, para proteger a cada cliente.</p></div>
+  {trabajos_html}
+ </div>
+</section>
 
 {seccion_construye()}
 

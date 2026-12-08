@@ -804,3 +804,28 @@ html.con-cursor .fila-servicio{cursor:none}
 .escenario-envoltura.fuera .escena,.escenario-envoltura.fuera .escena *{animation-play-state:paused!important}
 .indice,.faq,.cierre,.pie{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hp-gancho{font:800 clamp(1.6rem,2.6vw,2.1rem)/1 var(--display)!important;text-transform:uppercase;color:#fff!important;margin-bottom:.8rem!important}
+
+/* ---------- Trabajos reales ---------- */
+.trabajos{background:#fff;padding-bottom:clamp(3rem,7vw,5rem)}
+.trabajos-cabecera{display:grid;gap:1rem;margin-bottom:clamp(2rem,5vw,4rem)}
+.trabajos-cabecera h2{color:var(--noche);margin:0}
+.trabajos-nota{color:var(--gris);max-width:52ch;margin:0}
+.trabajo{display:grid;gap:1.6rem;margin-bottom:clamp(4rem,10vw,8rem)}
+.tr-visual{position:relative;perspective:1400px}
+.tr-pantalla{margin:0;border-radius:8px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(10,23,54,.55),0 0 0 1px rgba(10,23,54,.08);transform-origin:50% 100%;will-change:transform}
+.tr-pantalla img,.tr-movil img{display:block;width:100%;height:auto}
+.tr-movil{position:absolute;right:-1%;bottom:-8%;width:20%;margin:0;border:8px solid #0A1430;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);will-change:transform}
+.sello{position:absolute;left:-28px;top:-38px;width:118px;height:118px;border-radius:50%;background:var(--naranja);display:grid;place-items:center;color:var(--noche);box-shadow:0 14px 30px -12px rgba(255,122,26,.8)}
+.sello-aro{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);fill:var(--noche);font:700 13.5px var(--texto);letter-spacing:.12em}
+.sello span svg{width:26px;height:26px}
+@media (prefers-reduced-motion:no-preference){.sello-aro{animation:v2-gira 16s linear infinite}}
+.tr-texto{max-width:620px}
+.tr-sector{margin:0 0 .4rem;color:var(--naranja);font-weight:600}
+.tr-texto h3{font-size:clamp(2.2rem,4.5vw,3.6rem);text-transform:uppercase;color:var(--noche);margin:0 0 .6rem}
+.tr-texto p:last-child{color:var(--gris);margin:0}
+@media (min-width:1000px){
+  .trabajo{grid-template-columns:1.6fr 1fr;align-items:center;gap:4rem}
+  .trabajo:nth-of-type(even){grid-template-columns:1fr 1.6fr}
+  .trabajo:nth-of-type(even) .tr-visual{order:2}
+}
+@media (max-width:640px){.sello{width:88px;height:88px;left:-8px;top:-30px}.sello-aro{font-size:15px}.tr-movil{width:26%;border-width:5px;border-radius:16px}}

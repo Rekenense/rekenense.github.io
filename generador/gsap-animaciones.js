@@ -80,6 +80,15 @@
       g.from(f.querySelector(".fs-nombre"), { xPercent: -8, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 90%", once: true } });
     });
 
+    /* Trabajos: la pantalla se levanta en 3D y el móvil entra de lado mientras bajas */
+    d.querySelectorAll(".trabajo").forEach(function (t) {
+      var pant = t.querySelector(".tr-pantalla"), mov = t.querySelector(".tr-movil"), sello = t.querySelector(".sello");
+      var tl = g.timeline({ scrollTrigger: { trigger: t, start: "top 90%", end: "center 55%", scrub: .8 } });
+      tl.fromTo(pant, { rotateX: 28, scale: .86, yPercent: 10 }, { rotateX: 0, scale: 1, yPercent: 0, ease: "power2.out" }, 0);
+      if (mov) tl.fromTo(mov, { xPercent: 60, yPercent: 20, rotate: 8 }, { xPercent: 0, yPercent: 0, rotate: 0, ease: "power2.out" }, .1);
+      if (sello) tl.fromTo(sello, { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, ease: "back.out(2)" }, .3);
+    });
+
     /* Línea de cada servicio que se dibuja al llegar */
     d.querySelectorAll(".servicio").forEach(function (s) {
       g.fromTo(s, { "--linea": 0 }, { "--linea": 1, duration: 1.2, ease: "power3.inOut", scrollTrigger: { trigger: s, start: "top 85%", once: true } });
