@@ -1,4 +1,4 @@
-# digitalcrm: web de servicios
+# Nodo Estudio: web de servicios
 
 Web estática publicada con GitHub Pages en https://rekenense.github.io
 

@@ -1,4 +1,4 @@
-/* digitalcrm: scroll suave (Lenis) y animaciones con GSAP + ScrollTrigger + SplitText.
+/* Nodo Estudio: scroll suave (Lenis) y animaciones con GSAP + ScrollTrigger + SplitText.
    Todo se desactiva si el visitante pide reducir el movimiento. */
 (function () {
   function arrancar() {

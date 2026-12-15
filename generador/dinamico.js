@@ -1,4 +1,4 @@
-/* digitalcrm: animaciones ligeras (sin librerías) */
+/* Nodo Estudio: animaciones ligeras (sin librerías) */
 (function () {
   var d = document;
   var sinMovimiento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

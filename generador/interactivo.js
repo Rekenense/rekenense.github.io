@@ -1,4 +1,4 @@
-/* digitalcrm: efectos de ratón y scroll (sin librerías) */
+/* Nodo Estudio: efectos de ratón y scroll (sin librerías) */
 (function () {
   var d = document, H = d.documentElement;
   var mov = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);

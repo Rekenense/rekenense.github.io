@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera la web estática de digitalcrm. Cambia DOMINIO y vuelve a ejecutar."""
+"""Genera la web estática de Nodo Estudio. Cambia DOMINIO y vuelve a ejecutar."""
 import json, os, sys, shutil, datetime, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from escenas import escenario
@@ -7,7 +7,7 @@ from construye import seccion_construye
 import legales
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
-DOMINIO = "https://rekenense.github.io"   # <- cambiar por el dominio definitivo (p. ej. https://digitalcrm.es)
+DOMINIO = "https://rekenense.github.io"   # <- cambiar por el dominio definitivo (p. ej. https://nodoestudio.es)
 VISTA_PREVIA = True
 # Google Analytics 4: pega aquí tu ID de medición (G-XXXXXXXXXX). Vacío = sin Analytics, sin cookies y sin aviso.
 GA_ID = ""
@@ -24,7 +24,7 @@ TEL = "635502133"
 TEL_INT = "+34" + TEL
 TEL_VISIBLE = "635 502 133"
 WA = f"https://wa.me/34{TEL}"
-MARCA = "digitalcrm"
+MARCA = "Nodo Estudio"
 SALIDA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
 HOY = datetime.date.today().isoformat()
 VERSION = datetime.datetime.now().strftime("%Y%m%d%H%M")
@@ -331,7 +331,7 @@ cuerpo_inicio = f"""
  </div>
 </section>
 """
-escribir("/", pagina("/", "Diseño web, carta QR y programas de gestión | digitalcrm",
+escribir("/", pagina("/", "Diseño web, carta QR y programas de gestión | Nodo Estudio",
     "Páginas web, cartas QR para restaurantes y programas de gestión a medida. Desde Castellón para toda España. Presupuesto cerrado y sin permanencia.",
     cuerpo_inicio, [faq_schema(FAQ_INICIO, DOMINIO + "/")], og_img="og-inicio.png",
     og_titulo="Páginas web, cartas QR y programas de gestión"))
@@ -406,7 +406,7 @@ cuerpo_web = portada_servicio([("Inicio", "/"), ("Diseño de páginas web", R)],
 {contacto_html("Pide presupuesto para tu web", "Cuéntanos a qué se dedica tu negocio y qué te gustaría tener en la web. Te respondemos con un presupuesto cerrado y sin compromiso.", "Hola, quiero presupuesto para una página web")}
 {relacionados_html(R)}
 '''
-escribir(R, pagina(R, "Diseño de páginas web para negocios y autónomos | digitalcrm",
+escribir(R, pagina(R, "Diseño web para negocios y autónomos | Nodo Estudio",
   "Páginas web a medida, rápidas en el móvil y preparadas para Google. Para negocios y autónomos de toda España. Presupuesto cerrado.",
   cuerpo_web, [servicio_schema("Diseño de páginas web", "Diseño y desarrollo web", "Diseño de páginas web a medida, rápidas, adaptadas a móvil y preparadas para Google.", DOMINIO + R),
                migas_schema([("Inicio", "/"), ("Diseño de páginas web", R)]), faq_schema(FAQ_WEB, DOMINIO + R)],
@@ -478,7 +478,7 @@ cuerpo_qr = portada_servicio([("Inicio", "/"), ("Carta digital con QR", R)],
 {contacto_html("Pide tu carta digital", "Envíanos por WhatsApp una foto de tu carta actual y te preparamos un presupuesto cerrado para pasarla a digital.", "Hola, quiero información sobre la carta digital con QR")}
 {relacionados_html(R)}
 '''
-escribir(R, pagina(R, "Carta digital con QR para restaurantes y bares | digitalcrm",
+escribir(R, pagina(R, "Carta digital con QR para restaurantes y bares | Nodo Estudio",
   "Carta QR para bares y restaurantes con los 14 alérgenos, varios idiomas y versión para imprimir. Cambias precios desde el móvil. Toda España.",
   cuerpo_qr, [servicio_schema("Carta digital con QR para restaurantes", "Carta digital para hostelería", "Carta online con código QR, alérgenos, varios idiomas y edición al momento.", DOMINIO + R),
               migas_schema([("Inicio", "/"), ("Carta digital con QR", R)]), faq_schema(FAQ_QR, DOMINIO + R)],
@@ -555,7 +555,7 @@ cuerpo_ges = portada_servicio([("Inicio", "/"), ("Programa de gestión", R)],
 {contacto_html("Cuéntanos cómo trabajas", "Explícanos por WhatsApp a qué se dedica tu negocio y qué te gustaría controlar mejor. Te decimos con sinceridad si un programa a medida tiene sentido para ti.", "Hola, quiero información sobre un programa de gestión")}
 {relacionados_html(R)}
 '''
-escribir(R, pagina(R, "Programa de gestión a medida para pymes | digitalcrm",
+escribir(R, pagina(R, "Programa de gestión a medida para pymes | Nodo Estudio",
   "Programa de gestión a medida: clientes, citas, pedidos y stock en un solo sitio, desde el móvil. Sin cuotas por usuario. Para pymes de toda España.",
   cuerpo_ges, [servicio_schema("Programa de gestión a medida", "Desarrollo de software de gestión", "Programa para gestionar clientes, citas, pedidos, stock y presupuestos, hecho a medida.", DOMINIO + R),
                migas_schema([("Inicio", "/"), ("Programa de gestión", R)]), faq_schema(FAQ_GES, DOMINIO + R)],
@@ -594,7 +594,7 @@ with open(f"{SALIDA}/robots.txt", "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}/sitemap.xml\n")
 host = DOMINIO.split("//")[1]
 with open(f"{SALIDA}/.htaccess", "w") as f:
-    f.write(f'''# digitalcrm - Apache (Dondominio)
+    f.write(f'''# Nodo Estudio - Apache (Dondominio)
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
